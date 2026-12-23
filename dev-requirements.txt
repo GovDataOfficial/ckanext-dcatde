@@ -5,5 +5,7 @@ isort
 
 factory-boy>=2
 pytest-cov
-pytest-ckan
 pytest-factoryboy
+# `pytest-ckan` was dropped: the PyPI package (0.0.7, 2020) is deprecated and
+# pulls `pylons` as a hard dependency, which CKAN replaced with Flask in 2.9.
+# CKAN 2.11 ships its own pytest11 plugin that registers `--ckan-ini`.

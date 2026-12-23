@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.16.0] - 2026-12-23
+
+### Changed
+- Updated ckanext-dcat to `~=2.4.6` and ckanext-harvest to `~=1.6.3`, allowing patch updates
+- Dropped deprecated `pytest-ckan` dependency
+
+### Fixed
+- Replaced removed `unittest.assertDictContainsSubset` in migration tests for Python 3.12+ compatibility
+
 ## [6.15.1] - 2026-11-19
 
 ### Changed

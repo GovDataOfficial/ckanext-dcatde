@@ -345,9 +345,8 @@ class TestMigrationFunctions(unittest.TestCase):
 
         # expect: extras, author, author_email
         self._assert_dataset_len(test_ds, 3)
-        self.assertDictContainsSubset({u'author': u'testname'}, test_ds)
-        self.assertDictContainsSubset({u'author_email': u'mail@me.at'},
-                                      test_ds)
+        self.assertEqual(u'testname', test_ds[u'author'])
+        self.assertEqual(u'mail@me.at', test_ds[u'author_email'])
         self._assert_extras_len(test_ds, extras_len)
         self._assert_extras_key_value(test_ds, u'author_url',
                                       u'http://example.com/')
@@ -375,9 +374,8 @@ class TestMigrationFunctions(unittest.TestCase):
 
         # expect: extras, maintainer, maintainer_email
         self._assert_dataset_len(test_ds, 3)
-        self.assertDictContainsSubset({u'maintainer': u'testname'}, test_ds)
-        self.assertDictContainsSubset({u'maintainer_email': u'mail@me.at'},
-                                      test_ds)
+        self.assertEqual(u'testname', test_ds[u'maintainer'])
+        self.assertEqual(u'mail@me.at', test_ds[u'maintainer_email'])
         # expect: unaffected, contacts, maintainer_url, maintainer_contacttype
         self._assert_extras_len(test_ds, 4)
         self._assert_contacts_keep_testdata(test_ds)
@@ -434,16 +432,13 @@ class TestMigrationFunctions(unittest.TestCase):
             self.migrations.license_id(test_ds)
 
             self._assert_dataset_len(test_ds, 2)
-            self.assertDictContainsSubset({u'license_id': u'dcatde-license-key'},
-                                          test_ds)
+            self.assertEqual(u'dcatde-license-key', test_ds[u'license_id'])
             self.assertIn(u'resources', test_ds)
 
             for res in test_ds[u'resources']:
                 self._assert_dataset_len(res, 2)
                 self.assertIn(u'id', res)
-                self.assertDictContainsSubset({
-                    u'license': u'dcatde-license-key'
-                }, res)
+                self.assertEqual(u'dcatde-license-key', res[u'license'])
 
     def test_license_id_skip_unknown(self):
         test_ds = {
@@ -459,8 +454,7 @@ class TestMigrationFunctions(unittest.TestCase):
 
         self._assert_dataset_len(test_ds, 2)
         # ID should remain unchanged
-        self.assertDictContainsSubset({u'license_id': u'other-license-key'},
-                                      test_ds)
+        self.assertEqual(u'other-license-key', test_ds[u'license_id'])
         self.assertIn(u'resources', test_ds)
 
         # no license should have been added for unknown value
@@ -484,9 +478,8 @@ class TestMigrationFunctions(unittest.TestCase):
         for res in test_ds[u'resources']:
             self._assert_dataset_len(res, 2)
             self.assertIn(u'id', res)
-            self.assertDictContainsSubset({
-                u'licenseAttributionByText': u'Darf zu Testzwecken genutzt werden'
-            }, res)
+            self.assertEqual(u'Darf zu Testzwecken genutzt werden',
+                             res[u'licenseAttributionByText'])
 
         # test that attribute is removed in dataset->extras
         self.assertNotIn('terms_of_use', test_ds['extras'])
@@ -534,16 +527,14 @@ class TestMigrationFunctions(unittest.TestCase):
                                       u'http://publications.europa.eu/resource/authority/language/DEU')
 
         res = test_ds[u'resources'][0]
-        self.assertDictContainsSubset({
-            u'language': u'http://publications.europa.eu/resource/authority/language/ENG'
-        }, res)
+        self.assertEqual(
+            u'http://publications.europa.eu/resource/authority/language/ENG',
+            res[u'language'])
 
         res = test_ds[u'resources'][1]
-        self.assertDictContainsSubset({
-            u'language': 'unknown'
-        }, res)
+        self.assertEqual('unknown', res[u'language'])
 
         res = test_ds[u'resources'][2]
-        self.assertDictContainsSubset({
-            u'language': u'http://publications.europa.eu/resource/authority/language/DEU'
-        }, res)
+        self.assertEqual(
+            u'http://publications.europa.eu/resource/authority/language/DEU',
+            res[u'language'])
